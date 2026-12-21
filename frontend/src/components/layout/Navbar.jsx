@@ -8,6 +8,8 @@ import Button from "../ui/Button";
 
 import { useAuth } from "../../hooks/useAuth";
 
+import Avatar from "../ui/Avatar";
+
 const links = [
   { label: "Features", href: "/#features" },
 
@@ -60,12 +62,24 @@ backdrop-blur"
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
-              <span className="text-sm text-slate-600">Hi, {user.name}</span>
+              {/* <span className="text-sm text-slate-600">Hi, {user.name}</span> */}
+              <Link to="/profile" className="flex items-center gap-2">
+                <Avatar user={user} size="sm" />
+                <span className="text-sm text-slate-600">{user.name}</span>
+              </Link>
+
 
               <Button as={Link} to="/dashboard" variant="ghost">
                 Dashboard
               </Button>
-
+              <Button as={Link} to="/students" variant="ghost">
+                Students
+              </Button>
+              {user.role === "admin" && (
+                <Button as={Link} to="/admin" variant="ghost">
+                  users
+                </Button>
+              )}
               <Button variant="outline" onClick={handleLogout}>
                 Log out
               </Button>
@@ -114,9 +128,16 @@ hover:bg-slate-100"
             <div className="mt-2 flex flex-col gap-2">
               {user ? (
                 <>
-                  <p className="px-3 text-sm text-slate-600">
+                  {/* <p className="px-3 text-sm text-slate-600">
                     Signed in as {user.name}
-                  </p>
+                  </p> */}
+                  <Link>
+                    to="/profile" onClick={closeMenu}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2
+                    hover:bg-slate-100"
+                    <Avatar user={user} size="sm" />
+                    <span className="text-slate-700">{user.name}</span>
+                  </Link>
 
                   <Button
                     as={Link}
@@ -126,11 +147,19 @@ hover:bg-slate-100"
                   >
                     Dashboard
                   </Button>
+
+                  <Button
+                    as={Link}
+                    to="/students"
+                    variant="outline"
+                    onClick={closeMenu}
+                  >
+                    Students
+                  </Button>
+                  <Button onClick={handleLogout}>Log out</Button>
                 </>
               ) : (
                 <>
-                  <Button onClick={handleLogout}>Log out</Button>
-
                   <Button
                     as={Link}
                     to="/login"

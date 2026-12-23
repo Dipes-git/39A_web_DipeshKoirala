@@ -11,13 +11,14 @@ import Register from "./pages/Register";
 import { useEffect } from "react";
 import { api } from "./api/client";
 import ProtectedRoute from "./Routes/ProtectedRoute";
-import Dashboard from "./pages/dashboard";
 import GuestRoute from "./Routes/GuestRoute";
-import Students from "./pages/Students";
 import RoleRoute from "./Routes/RoleRoute";
-import AdminUsers from "./pages/AdminUsers";
-import Home from "./pages/Home";
 const Profile = lazy(()=> import("./pages/Profile"))
+const Dashboard = lazy(()=> import("./pages/dashboard"))
+const AdminUsers = lazy(()=> import("./pages/AdminUsers"))
+const Students = lazy(()=> import("./pages/Students"))
+const Home = lazy(()=> import("./pages/Home"))
+const Courses = lazy(()=> import("./pages/courses"))
 export default function App() {
   useEffect(() => {
     api("/health").then(console.log).catch(console.error);
@@ -38,6 +39,7 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/students" element={<Students />} />
+          <Route path="/courses" element={<Courses />} />
           <Route path="/profile" element={<Profile />} />
           <Route element={<RoleRoute roles={["admin"]} />}>
             <Route path="/admin/users" element={<AdminUsers />} />

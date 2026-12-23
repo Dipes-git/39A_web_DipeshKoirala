@@ -43,3 +43,23 @@ export function validateStudent({ name,course }) {
   }
   return errors;
 }
+
+export function validateCourse({ code, title, credits }) {
+  const errors = {};
+  if (code.trim().length < 2 || code.trim().length > 20) {
+    errors.code = "code must be 2 characters long";
+  }
+  if (title.trim().length < 2) {
+    errors.title = "title must be at least 2 characters";
+  }
+  const parsedCredits = Number(credits);
+  if (
+    credits === "" ||
+    !Number.isInteger(parsedCredits) ||
+    parsedCredits < 1 ||
+    parsedCredits > 6
+  ) {
+    errors.credits = "Credits must be an integer between 1 and 6";
+  }
+  return errors;
+}

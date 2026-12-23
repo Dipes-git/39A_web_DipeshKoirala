@@ -1,5 +1,5 @@
 import {Router} from "express";
-import { checkFileSignature } from "../middleware/ceckFileSignature.js";
+import { checkFileSignature } from "../middleware/checkFileSignature.js";
 import { updateAvatar,deleteAvatar } from "../controllers/profileController.js";
 import { uploadAvatar } from "../middleware/upload.js";
 

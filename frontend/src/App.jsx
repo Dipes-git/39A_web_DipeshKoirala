@@ -1,10 +1,11 @@
-import Home from "./pages/Home";
+
 import { lazy,Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+
 //Here now we use routing properly.
 //uing Routes and Route from "react-router-dom"
 import { useEffect } from "react";
@@ -15,8 +16,8 @@ import GuestRoute from "./Routes/GuestRoute";
 import Students from "./pages/Students";
 import RoleRoute from "./Routes/RoleRoute";
 import AdminUsers from "./pages/AdminUsers";
+import Home from "./pages/Home";
 const Profile = lazy(()=> import("./pages/Profile"))
-
 export default function App() {
   useEffect(() => {
     api("/health").then(console.log).catch(console.error);

@@ -11,6 +11,7 @@ import cors from "cors";
 import path from "node:path";
 import { UPLOADS_ROOT } from "./src/config/path.js";
 import profileRoutes from "./src/routes/profileRoutes.js";
+import courseRoutes from "./src/routes/courseRoutes.js";
 
 import { protect } from "./src/middleware/authMiddleware.js";
 const app = express();
@@ -32,6 +33,7 @@ app.use("/uploads/avatars", express.static(path.join(UPLOADS_ROOT, "avatars"), {
 
 
 
+
 app.get("/",(req,res)=>{
     res.send("backend says hello")
 });
@@ -46,7 +48,9 @@ app.get("/api/health",(req,res)=>{
 
 app.use("/api/students",protect,studentsRoutes);
 app.use("/api/auth", authRoutes);
-app.use("/api/profile", profileRoutes);
+app.use("/api/profile",protect, profileRoutes);
+app.use("/api/courses", protect,courseRoutes);
+
 app.get("/api/about",(req,res)=>{
     res.json({
         project:"class",

@@ -6,6 +6,18 @@
   --color-brand-600: #0d9488;
   --color-brand-700: #0f766e;
   --color-brand-900: #134e4a;
+  --animate-toast-in: toast-in 200ms ease-out;
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+
+    }
+  }
 }
 
 html {

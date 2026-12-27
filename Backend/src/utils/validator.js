@@ -78,3 +78,24 @@ return "Credits must be a whole number from 1 to 6";
 }
 return null;
 }
+
+export function validateForgot(body) {
+const { email } = body ?? {};
+if (typeof email !== "string" || !EMAIL_REGEX.test(email.trim())) {
+return "Enter a valid email address";
+}
+return null;
+}
+export function validateReset(body) {
+const { token, password } = body ?? {};
+if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) {
+return "Reset link is invalid or has expired";
+}
+if (typeof password !== "string" || password.length < 8) {
+return "Password must be at least 8 characters";
+}
+if (password.length > 72) {
+return "Password must be at most 72 characters";
+}
+return null;
+}

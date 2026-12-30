@@ -7,9 +7,11 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "test": "node --test",
+    
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand tests/",
+    "test:lessons": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand lessons/"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -24,6 +26,8 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.11",
+    "supertest": "^7.3.2"
   }
 }

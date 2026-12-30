@@ -1,6 +1,6 @@
 export function errorHandler(err, req, res, next) {
   if (err.type === "entity.parse.failed") {
-    return res.status(400).json({ message: "Invalid JSON in the request body" });
+    return res.status(400).json({ message: "Invalid JSON in request body" });
   }
   if (err.code === "LIMIT_FILE_SIZE") {
     return res.status(413).json({ message: "File too large" });
